@@ -1,0 +1,4 @@
+"menu.capture" = "Capture This Screen";
+"menu.launchAtLogin" = "Launch at Login";
+"menu.quit" = "Quit Syshot";
+"file.prefix" = "Screenshot";
