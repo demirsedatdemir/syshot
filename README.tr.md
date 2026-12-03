@@ -28,16 +28,8 @@ Syshot yalnızca farenin bulunduğu ekranı çeker.
 
 macOS 13 veya üstü gerekir. Apple silicon ve Intel'de çalışır.
 
-### "Syshot açılamıyor"
-
-Sürümler henüz Apple tarafından onaylanmadığı (notarize edilmediği) için macOS ilk açılışı engeller.
-**Sistem Ayarları → Gizlilik ve Güvenlik**'te **Yine de Aç**'a tıklayın ya da şunu çalıştırın:
-
-```sh
-xattr -dr com.apple.quarantine /Applications/Syshot.app
-```
-
-Aynı nedenle macOS her güncellemeden sonra Ekran Kaydı iznini yeniden sorar.
+Sürümler Developer ID ile imzalanır ve Apple tarafından onaylanır (notarize), bu yüzden
+güvenlik uyarısı olmadan açılır.
 
 ## Kullanım
 

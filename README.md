@@ -52,17 +52,8 @@ monitor your pointer is on.
 
 Requires macOS 13 or later. Runs on Apple silicon and Intel.
 
-### "Syshot cannot be opened"
-
-Release builds are not notarized by Apple yet, so macOS blocks the first launch.
-Either open **System Settings → Privacy & Security** and click **Open Anyway**, or run:
-
-```sh
-xattr -dr com.apple.quarantine /Applications/Syshot.app
-```
-
-Because the builds are ad-hoc signed, macOS also asks for the Screen Recording
-permission again after each update.
+Release builds are signed with a Developer ID and notarized by Apple, so they
+open without a Gatekeeper warning.
 
 ## Usage
 
