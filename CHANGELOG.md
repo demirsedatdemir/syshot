@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- English-only interface; screenshots are named "Screenshot <date>".
+
 ## 1.0.0
 
 First release.

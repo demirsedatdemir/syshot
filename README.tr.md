@@ -17,7 +17,6 @@ Syshot yalnızca farenin bulunduğu ekranı çeker.
   - kaydırırsanız hemen kaydedilir.
 - **macOS'un kaydettiği yere kaydeder.** Resimler ekran resmi klasörünüze gider (değiştirmediyseniz Masaüstü).
 - **Ayak altında durmaz.** Menü çubuğunda bir ikon; Dock'ta görünmez, girişte kendiliğinden başlar.
-- Türkçe ve İngilizce.
 
 ## Kurulum
 
@@ -44,10 +43,10 @@ Aynı nedenle macOS her güncellemeden sonra Ekran Kaydı iznini yeniden sorar.
 
 | İşlem | Nasıl |
 | --- | --- |
-| Farenin olduğu ekranı çek | ⌘⇧3 ya da menüden **Bu Ekranı Çek** |
+| Farenin olduğu ekranı çek | ⌘⇧3 ya da menüden **Capture This Screen** |
 | Betikten çek | `open syshot://capture` |
-| Girişte başlat | Menüden **Girişte Başlat** (varsayılan olarak açık) |
-| Çık | Menüden **Syshot'tan Çık** |
+| Girişte başlat | Menüden **Launch at Login** (varsayılan olarak açık) |
+| Çık | Menüden **Quit Syshot** |
 
 ## Nasıl çalışır
 

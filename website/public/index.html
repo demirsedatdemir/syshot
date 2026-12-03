@@ -3,9 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Syshot — Screenshot only the monitor your cursor is on (macOS)</title>
+<title>Syshot: Screenshot one monitor on Mac with ⌘⇧3 (multiple displays)</title>
 <meta name="description" content="Syshot is a free, open-source Mac menu bar app. Press ⌘⇧3 and it captures only the display under your mouse cursor, instead of every monitor.">
 <link rel="canonical" href="https://syshot.2d1ksoft.com/">
+<link rel="alternate" hreflang="en" href="https://syshot.2d1ksoft.com/">
+<link rel="alternate" hreflang="tr" href="https://syshot.2d1ksoft.com/tr/">
+<link rel="alternate" hreflang="x-default" href="https://syshot.2d1ksoft.com/">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta name="theme-color" content="#0e1014">
@@ -32,7 +35,7 @@
       "downloadUrl": "https://syshot.2d1ksoft.com/download",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "macOS 13 or later",
-      "softwareVersion": "1.0.0",
+      "softwareVersion": "1.0.1",
       "license": "https://opensource.org/licenses/MIT",
       "codeRepository": "https://github.com/demirsedatdemir/syshot",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -44,6 +47,11 @@
           "@type": "Question",
           "name": "How do I screenshot only one monitor on a Mac with multiple displays?",
           "acceptedAnswer": { "@type": "Answer", "text": "Out of the box, ⌘⇧3 captures every connected display and saves one file per display. Install Syshot and ⌘⇧3 captures only the display your mouse cursor is on." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can macOS capture only the active screen with Command-Shift-3?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Not on its own: macOS has no setting for it, and ⌘⇧3 always saves one file per display. Syshot adds that behavior, so ⌘⇧3 captures only the display under the mouse cursor." }
         },
         {
           "@type": "Question",
@@ -192,6 +200,12 @@
   section { padding: 56px 0; border-top: 1px solid var(--line); }
   h2 { font-size: clamp(24px, 3.4vw, 32px); letter-spacing: -0.01em; line-height: 1.2; margin: 0 0 24px; text-wrap: balance; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+  .prose { max-width: 680px; }
+  .prose p { margin: 0 0 14px; }
+  .shot { margin: 0; }
+  .shot img { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--line); }
+  .shot figcaption { margin-top: 10px; font-size: 14.5px; color: var(--muted); }
+  .navlinks { display: flex; gap: 18px; }
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
   .card h3 { margin: 0 0 6px; font-size: 18px; }
   .card p { margin: 0; color: var(--muted); font-size: 16px; }
@@ -223,12 +237,12 @@
 
   <header class="nav">
     <a class="brand" href="/"><img src="/assets/icon.png" alt="" width="32" height="32">Syshot</a>
-    <a class="link" href="https://github.com/demirsedatdemir/syshot">GitHub</a>
+    <span class="navlinks"><a class="link" href="/tr/" hreflang="tr" lang="tr">Türkçe</a><a class="link" href="https://github.com/demirsedatdemir/syshot">GitHub</a></span>
   </header>
 
   <main>
     <div class="hero">
-      <h1>Screenshot only the monitor you're looking at</h1>
+      <h1>Screenshot only one monitor on your Mac</h1>
       <p class="lead">On a Mac with several displays, <kbd>⌘⇧3</kbd> captures all of them. Syshot makes it capture just the one your cursor is on.</p>
       <div class="cta">
         <a class="btn primary" href="/download">Download for Mac</a>
@@ -269,6 +283,23 @@
         </svg>
       </div>
     </div>
+
+    <section>
+      <h2>Why does ⌘⇧3 capture every display?</h2>
+      <div class="prose">
+        <p>The full-screen screenshot shortcut on macOS, <kbd>⌘⇧3</kbd> (Command-Shift-3), saves a picture of <em>every</em> connected display. With two or three monitors you get two or three files each time, and macOS has no setting to capture just the active screen.</p>
+        <p>The built-in workarounds all take extra steps: <kbd>⌘⇧4</kbd> then <kbd>Space</kbd> captures a single window, <kbd>⌘⇧4</kbd> and a drag captures an area, and the <kbd>⌘⇧5</kbd> toolbar needs a click on the right display.</p>
+        <p>Syshot keeps the shortcut you already use. Press <kbd>⌘⇧3</kbd> and it captures only the display your mouse cursor is on: one screen, one file.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>A menu bar icon and the thumbnail you know</h2>
+      <figure class="shot">
+        <img src="/assets/screenshot.png" width="1120" height="800" loading="lazy" alt="Syshot menu bar menu with Capture This Screen, Launch at Login and Quit, and the screenshot thumbnail in the bottom-right corner of the display">
+        <figcaption>The Syshot menu, and the thumbnail that appears in the corner of the captured display.</figcaption>
+      </figure>
+    </section>
 
     <section>
       <h2>Everything else works the way you expect</h2>

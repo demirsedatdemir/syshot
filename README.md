@@ -41,7 +41,6 @@ monitor your pointer is on.
   - swipe it away to save immediately.
 - **Saves where macOS saves.** Screenshots go to your screenshot folder (Desktop unless you changed it).
 - **Stays out of the way.** A menu bar icon, no Dock icon, starts at login.
-- English and Turkish.
 
 ## Install
 
