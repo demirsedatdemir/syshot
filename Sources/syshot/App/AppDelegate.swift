@@ -5,6 +5,7 @@ import Carbon.HIToolbox
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private var statusItem: StatusItemController?
     private var hotKey: HotKey?
+    private let monitorKeys = MonitorKeys()
     private let sigterm = DispatchSource.makeSignalSource(signal: SIGTERM, queue: .main)
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -31,12 +32,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             forEventClass: AEEventClass(kInternetEventClass), andEventID: AEEventID(kAEGetURL))
 
         LoginItem.enableOnFirstLaunch()
-        statusItem = StatusItemController()
+        monitorKeys.start()
+        statusItem = StatusItemController(monitorKeys: monitorKeys)
     }
 
     func applicationWillTerminate(_ notification: Notification) {
         PendingShot.commitAll()
         SystemShortcut.restore()
+        monitorKeys.stop()
     }
 
     /// Routes SIGTERM (kill, reinstall, logout) through the normal quit path

@@ -2,3 +2,16 @@
 "menu.launchAtLogin" = "Launch at Login";
 "menu.quit" = "Quit Syshot";
 "file.prefix" = "Screenshot";
+
+"menu.monitorKeys" = "Control Monitors with Keyboard";
+"menu.monitorKeys.help" = "Brightness keys change the monitor under the pointer. Volume keys change the monitor that plays sound. Hold ⌥⇧ for finer steps.";
+"menu.monitorKeys.allowAccess" = "Allow Accessibility Access…";
+"menu.monitorKeys.searching" = "Looking for monitors…";
+"menu.monitorKeys.noMonitors" = "No external monitors";
+/* A monitor and what can be controlled on it, e.g. "DELL S2725QC: brightness, volume" */
+"menu.monitorKeys.status" = "%1$@: %2$@";
+"menu.monitorKeys.brightness" = "brightness";
+"menu.monitorKeys.volume" = "volume";
+/* Brightness keys darken the picture, for a monitor that cannot be controlled over DDC */
+"menu.monitorKeys.dimming" = "brightness by dimming";
+"menu.monitorKeys.unsupported" = "not supported";

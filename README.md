@@ -41,6 +41,9 @@ monitor your pointer is on.
   - swipe it away to save immediately.
 - **Saves where macOS saves.** Screenshots go to your screenshot folder (Desktop unless you changed it).
 - **Stays out of the way.** A menu bar icon, no Dock icon, starts at login.
+- **Monitor brightness and volume from the keyboard** (optional, Apple silicon). Turn on
+  **Control Monitors with Keyboard** and the keyboard's brightness and volume keys change an
+  external monitor's own brightness and speaker volume, as if you had used its buttons.
 
 ## Install
 
@@ -50,7 +53,8 @@ monitor your pointer is on.
 4. Allow **Screen Recording** when macOS asks
    (System Settings → Privacy & Security → Screen & System Audio Recording), then open Syshot again.
 
-Requires macOS 13 or later. Runs on Apple silicon and Intel.
+Requires macOS 13 or later. Runs on Apple silicon and Intel (monitor brightness and
+volume control needs Apple silicon).
 
 Release builds are signed with a Developer ID and notarized by Apple, so they
 open without a Gatekeeper warning.
@@ -61,6 +65,9 @@ open without a Gatekeeper warning.
 | --- | --- |
 | Capture the display under the pointer | ⌘⇧3, or **Capture This Screen** in the menu |
 | Capture from a script | `open syshot://capture` |
+| Change a monitor's brightness | Brightness keys, with the pointer on that monitor |
+| Change a monitor's volume | Volume and mute keys, while sound plays through that monitor |
+| Finer brightness and volume steps | Hold ⌥⇧ with those keys |
 | Start at login | **Launch at Login** in the menu (on by default) |
 | Quit | **Quit Syshot** in the menu |
 
@@ -72,6 +79,26 @@ open without a Gatekeeper warning.
   runs and restores your setting when it quits. This uses an undocumented
   system call (`CGSSetSymbolicHotKeyEnabled`); it is session-only and never
   edits your preferences. ⌘⇧4 and ⌘⇧5 are not touched.
+- **Control Monitors with Keyboard** is off until you turn it on in the menu.
+  Brightness and volume are set over DDC/CI, the channel a monitor's own
+  buttons use, through undocumented IOKit functions that only exist on Apple
+  silicon. Catching the keys before macOS does needs **Accessibility** access,
+  which Syshot asks for when you turn the feature on. Syshot looks only at the
+  key code of each key press, to tell the brightness keys apart; nothing you
+  type is read, kept or logged.
+  - Brightness keys work on the monitor under the pointer. On the built-in
+    display and Apple's own monitors, macOS handles them as usual.
+  - Volume keys are only taken over when sound plays through a monitor whose
+    volume macOS cannot set (DisplayPort and HDMI audio). With any other
+    output (built-in speakers, headphones, AirPods) they work as usual.
+  - Volume steps are small at the quiet end, where monitors are already
+    loud: 0, 1, 2, 4, 6, 10, … 100. With ⌥⇧ they go one at a time there.
+  - Mute sets the monitor's volume to 0 and restores it the next time.
+  - Monitors behind many adapters and hubs (HDMI ports especially) and
+    DisplayLink do not answer DDC. Their brightness keys dim the picture
+    instead, through the display's gamma table: the backlight stays as it is,
+    screenshots are not affected, and the level is remembered. The menu lists
+    each monitor and what Syshot can control on it.
 - A log is kept at `~/Library/Logs/syshot.log`.
 
 ## Build from source
@@ -92,7 +119,8 @@ Sources/syshot/
   App/       app delegate, menu bar item, localized strings
   Capture/   display resolution, screencapture, pending (unsaved) shots
   Preview/   the floating thumbnail
-  System/    global hot key, system shortcut takeover, login item, log
+  Monitors/  DDC brightness and volume, key routing, the level indicator
+  System/    global hot key, media key tap, system shortcut takeover, login item, log
 Resources/   Info.plist, icons, localizations
 scripts/     app bundle, DMG and icon builders
 website/     the landing page at syshot.2d1ksoft.com

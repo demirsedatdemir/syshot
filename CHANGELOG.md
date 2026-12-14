@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+- **Control Monitors with Keyboard** (Apple silicon, off until turned on in the
+  menu): the brightness keys change the brightness of the external monitor
+  under the pointer, and the volume and mute keys change the volume of the
+  monitor that sound plays through, over DDC/CI. Volume steps are small at
+  the quiet end (0, 1, 2, 4, 6, 10, …); ⌥⇧ takes finer steps.
+  Monitors that do not answer DDC (common behind hubs' HDMI ports) are
+  dimmed instead; screenshots are not affected.
+  The new level shows on that monitor in the same indicator macOS uses for
+  its own displays and speakers. Needs Accessibility access.
+
 ## 1.0.2
 
 - Signed with a Developer ID and notarized by Apple: no more "cannot be opened"
